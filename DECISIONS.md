@@ -51,4 +51,4 @@ Le site a été testé localement et après déploiement : affichage des lots, f
 
 ## Temps consacré
 
-Temps total consacré à l'app web : 2 h 45.
+Temps total consacré à l'app web : 2 h 51.
