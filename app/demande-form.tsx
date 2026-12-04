@@ -50,46 +50,73 @@ export default function DemandeForm({ lots }: { lots: Lot[] }) {
   }
 
   return (
-    <section className="mt-12 max-w-xl">
-      <h2 className="mb-4 text-2xl font-bold">Être recontacté</h2>
+    <section className="contact-form-section">
+      <h2>Demande de renseignement</h2>
+      <p className="form-intro">
+        Remplissez ce formulaire pour que l’équipe commerciale puisse vous
+        recontacter.
+      </p>
 
-      <form onSubmit={handleSubmit} className="grid gap-3">
-        <input className="rounded border p-2" name="nom" placeholder="Nom" required />
-        <input
-          className="rounded border p-2"
-          name="email"
-          type="email"
-          placeholder="Email"
-          required
-        />
-
-        <select className="rounded border p-2" name="lotId" required defaultValue="">
-          <option value="" disabled>Choisir un lot</option>
-          {lots.map((lot) => (
-            <option key={lot.id} value={lot.id}>
-              {lot.fields.Nom ?? "Lot"} — {lot.fields.Type ?? "Type non précisé"}
+      <form onSubmit={handleSubmit} className="contact-form">
+        <label className="form-label">
+          Nom
+          <input
+            className="form-control"
+            name="nom"
+            required
+          />
+        </label>
+        <label className="form-label">
+          Adresse e-mail
+          <input
+            className="form-control"
+            name="email"
+            type="email"
+            required
+          />
+        </label>
+        <label className="form-label">
+          Lot concerné
+          <select
+            className="form-control"
+            name="lotId"
+            required
+            defaultValue=""
+          >
+            <option value="" disabled>
+              Choisir un lot
             </option>
-          ))}
-        </select>
-
-        <textarea
-          className="rounded border p-2"
-          name="message"
-          placeholder="Message (facultatif)"
-          rows={4}
-        />
-
-        <p className="text-sm text-gray-600">
-          Vos informations seront utilisées uniquement pour répondre à votre demande.
+            {lots.map((lot) => (
+              <option key={lot.id} value={lot.id}>
+                {lot.fields.Nom ?? "Lot"} —{" "}
+                {lot.fields.Type ?? "Type non précisé"}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="form-label">
+          Message (facultatif)
+          <textarea
+            className="form-control message-input"
+            name="message"
+            rows={4}
+          />
+        </label>
+        <p className="privacy-note">
+          Vos informations seront utilisées uniquement pour répondre à votre
+          demande.
         </p>
-
         <button
-          className="rounded bg-blue-700 px-4 py-2 text-white disabled:opacity-50"
+          className="submit-button"
           disabled={envoi}
         >
           {envoi ? "Envoi…" : "Envoyer"}
         </button>
-        {message && <p role="status">{message}</p>}
+        {message && (
+          <p role="status" className="form-message">
+            {message}
+          </p>
+        )}
       </form>
     </section>
   );
