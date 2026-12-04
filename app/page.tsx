@@ -45,7 +45,14 @@ export default async function Home() {
     <main className="site-main">
       <nav className="site-nav" aria-label="Navigation principale">
         <a className="site-brand" href="#accueil">
-          <span className="brand-mark">JV</span>
+          <Image
+            src="/favicon.ico"
+            alt=""
+            width={42}
+            height={42}
+            unoptimized
+            className="brand-mark"
+          />
           <span>
             <strong>Les Jardins de Vauban</strong>
             <small>Résidence à Bordeaux</small>
